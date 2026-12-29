@@ -1,4 +1,4 @@
-## Interface: 30300
+## Interface: 50400
 ## Title: X-Perl |cffeda55fPlayer Pet|r by |cFFFF8080Zek|r
 ## Title-ruRU: X-Perl |cffeda55fПитомец игрока|r
 ## Title-zhCN: X-Perl |cffeda55f玩家宠物|r
@@ -7,7 +7,7 @@
 ## Notes-ruRU: |@Version: 3@|Заменяет стандартный фрейм питомца игрока.
 ## Notes-deDE: |@Version: 3@|Ersetzt den Spielerbegleiterframe.
 ## Notes-zhTW: |@Version: 3@|顯示玩家寵物框架.
-## Author: Zek
+## Author: Sirus
 ## X-License: GNU GPL v3, 29 June 2007
 ## RequiredDeps: XPerl, XPerl_Player
 ## X-Curse-Packaged-Version: r412

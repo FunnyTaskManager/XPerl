@@ -1,4 +1,4 @@
-## Interface: 30300
+## Interface: 50400
 ## Title: X-Perl |cffeda55fTarget's Target|r by |cFFFF8080Zek|r
 ## Title-ruRU: X-Perl |cffeda55fЦель цели|r
 ## Title-zhCN: X-Perl |cffeda55f目标的目标窗|r
@@ -7,7 +7,7 @@
 ## Notes-ruRU: |@Version: 3@|Заменяет стандартный фрейм цели->цели.
 ## Notes-deDE: |@Version: 3@|Bietet Frames f?r Ziel des Zieles und Ziel des Ziel des Zieles an.
 ## Notes-zhTW: |@Version: 3@|顯示目標的目標框架.
-## Author: Zek
+## Author: Sirus
 ## X-License: GNU GPL v3, 29 June 2007
 ## RequiredDeps: XPerl, XPerl_Target
 ## X-Curse-Packaged-Version: r412

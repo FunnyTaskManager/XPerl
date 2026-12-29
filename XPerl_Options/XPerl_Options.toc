@@ -1,4 +1,4 @@
-## Interface: 30300
+## Interface: 50400
 ## Title: X-Perl |cffeda55fOptions|r by |cFFFF8080Zek |cFF40FF40(LoadOnDemand)|r
 ## Title-ruRU: X-Perl |cffeda55fНастройки |cFF40FF40(LoadOnDemand)|r
 ## Title-zhCN: X-Perl |cffeda55f选项|r |cFF40FF40(LoadOnDemand)|r
@@ -7,7 +7,7 @@
 ## Notes-ruRU: |@Version: 3@|Интерфейс настроек X-Perl'а
 ## Notes-deDE: |@Version: 3@|X-Perl UnitFrames Optionen GUI
 ## Notes-zhTW: |@Version: 3@|X-Perl 功能設定 GUI
-## Author: Zek
+## Author: Sirus
 ## X-License: GNU GPL v3, 29 June 2007
 ## RequiredDeps: XPerl
 ## LoadOnDemand: 1

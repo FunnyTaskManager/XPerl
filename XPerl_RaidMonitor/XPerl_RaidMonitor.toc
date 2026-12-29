@@ -1,4 +1,4 @@
-## Interface: 30300
+## Interface: 50400
 ## Title: X-Perl |cffeda55fRaid Monitor|r by |cFFFF8080Zek|r
 ## Title-ruRU: X-Perl |cffeda55fМонитор|r
 ## Title-zhCN: X-Perl |cffeda55f团队监控|r
@@ -6,7 +6,7 @@
 ## Notes: |@Version: 3@|Provides a casting monitor and mana status window.
 ## Notes-ruRU: |@Version: 3@|Обеспечивает окном мониторинга применений и маны.
 ## Notes-zhTW: |@Version: 3@|提供施法進度以及法力狀態治療監控視窗.
-## Author: Zek
+## Author: Sirus
 ## X-License: GNU GPL v3, 29 June 2007
 ## SavedVariablesPerCharacter: XPerlRaidMonConfig
 ## RequiredDeps: XPerl

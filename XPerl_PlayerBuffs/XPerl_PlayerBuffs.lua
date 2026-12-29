@@ -187,7 +187,21 @@ function XPerl_Player_Buffs_Position(self)
 	end
 end
 
--- XPerl_Player_BuffSetup
+local function SetBlizzardBuffs(visible)
+	if InCombatLockdown() then
+		XPerl_QueueOutOfCombat(XPerl_Player_BuffSetup, XPerl_Player)
+		return
+	end
+	for _, frame in ipairs({BuffFrame, DebuffFrame}) do
+		if visible then
+			frame:Show()
+			frame:Update()
+		else
+			frame:Hide()
+		end
+	end
+end
+
 function XPerl_Player_BuffSetup(self)
 	if (not pconf.buffs.enable) then
 		self.firstExpire = nil
@@ -195,15 +209,7 @@ function XPerl_Player_BuffSetup(self)
 			self.buffFrame:Hide()
 			ev:UnregisterAllEvents()
 
-			BuffFrame:Show()
-			BuffFrame:RegisterEvent("UNIT_AURA")
-			TemporaryEnchantFrame:Show()
-			if (DebuffFrame) then
-				DebuffFrame:Show()
-				DebuffFrame:RegisterEvent("UNIT_AURA")
-			end
-
-			BuffFrame_Update()
+			SetBlizzardBuffs(true)
 		end
 		return
 	end
@@ -243,7 +249,7 @@ function XPerl_Player_BuffSetup(self)
 
 			self:SetScript("OnClick",
 				function(self, button)
-					if (button == "RightButton") then
+				if button == "RightButton" and not InCombatLockdown() then
 						if (self:GetID() == 16) then
 							CancelItemTempEnchantment(1)
 						elseif (self:GetID() == 17) then
@@ -264,26 +270,11 @@ function XPerl_Player_BuffSetup(self)
 
 	XPerl_SetBuffSize(self)
   
-	if (pconf.buffs.hideBlizzard) then
-		BuffFrame:UnregisterEvent("UNIT_AURA")
-		BuffFrame:Hide()
-		TemporaryEnchantFrame:Hide()
-		if (DebuffFrame) then
-			DebuffFrame:UnregisterEvent("UNIT_AURA")
-			DebuffFrame:Hide()
-		end
-	else
-		BuffFrame:Show()
-		BuffFrame:RegisterEvent("UNIT_AURA")
-		TemporaryEnchantFrame:Show()
-		if (DebuffFrame) then
-			DebuffFrame:Show()
-			DebuffFrame:RegisterEvent("UNIT_AURA")
-		end
-	end
+	SetBlizzardBuffs(not pconf.buffs.hideBlizzard)
 
 	ev:RegisterEvent("UNIT_AURA")
 	ev:RegisterEvent("UNIT_INVENTORY_CHANGED")
+	ev:RegisterEvent("PLAYER_EQUIPMENT_CHANGED")
 	ev:RegisterEvent("UNIT_ENTERED_VEHICLE")
 	ev:RegisterEvent("UNIT_EXITED_VEHICLE")
 	self.buffFrame:Show()
@@ -432,12 +423,11 @@ function XPerl_Player_SetDeBuffTooltip(self)
 end
 
 local function HideBlizzardBuffs(self)
-	if (pconf.buffs.enable and pconf.buffs.hideBlizzard) then
+	if pconf and pconf.buffs.enable and pconf.buffs.hideBlizzard and not InCombatLockdown() then
 		self:Hide()
 	end
 end
 
---Canceling buffs forbidden by unit frame addons in 4.0. no workaround available yet. setfocus all over again.
 -- PlayerBuffsInit
 local function PlayerBuffsInit(self)
 	local BuffOnUpdate, DebuffOnUpdate, BuffUpdateTooltip, DebuffUpdateTooltip
@@ -450,10 +440,11 @@ local function PlayerBuffsInit(self)
 			OnUpdate = BuffOnUpdate,
 			OnLeave = XPerl_PlayerTipHide,
 			OnClick = function(self, button)
-				if (button == "RightButton") and select(4, _G.GetBuildInfo()) < 40000 then
-					local name, rank, buff, count, _, duration, endTime, myCast = UnitBuff("player", self:GetID())
-					if (name) then
-						CancelUnitBuff("player", name)
+				if button == "RightButton" and not InCombatLockdown() then
+					local unit = XPerl_Player.partyid
+					local name, _, _, _, _, _, _, _, _, _, spellId = UnitBuff(unit, self:GetID())
+					if name and spellId == self.buffSpellId then
+						CancelUnitBuff(unit, self:GetID(), "HELPFUL")
 					end
 				end
 			end,
@@ -462,15 +453,6 @@ local function PlayerBuffsInit(self)
 			OnEnter = XPerl_Player_SetDeBuffTooltip,
 			OnUpdate = DebuffOnUpdate,
 			OnLeave = XPerl_PlayerTipHide,
-			OnClick = function(self, button)
-				-- Can cancel a few debuffs (Mind Vision for example)
-				if (button == "RightButton") and select(4, _G.GetBuildInfo()) < 40000 then
-					local name, rank, buff, count, _, duration, endTime, myCast = UnitDebuff("player", self:GetID())
-					if (name) then
-						CancelUnitBuff("player", name)
-					end
-				end
-			end,
 		},
 		updateTooltipBuff = BuffUpdateTooltip,
 		updateTooltipDebuff = DebuffUpdateTooltip,
@@ -569,11 +551,8 @@ local function PlayerBuffsOnEvent(self, event, unit)
 			buffsUpdateFlag = true
 		end
 
-	elseif (event == "UNIT_INVENTORY_CHANGED") then
-		-- Fired when (among other things) a weapon enchant changes
-		-- This event fires a lot, which is aweful. But less awful than re-working the icons from
-		-- scratch for every single frame like the Blizzard code does (Who writes that code???)
-		if (unit == "player" and self.partyid == "player" and pconf.buffs.enable) then
+	elseif event == "PLAYER_EQUIPMENT_CHANGED" or (event == "UNIT_INVENTORY_CHANGED" and unit == "player") then
+		if XPerl_Player.partyid == "player" and pconf.buffs.enable then
 			buffsUpdateFlag = true
 		end
 

@@ -1,4 +1,4 @@
-## Interface: 30300
+## Interface: 50400
 ## Title: X-Perl |cffeda55fTarget|r by |cFFFF8080Zek|r
 ## Title-ruRU: X-Perl |cffeda55fЦель|r
 ## Title-zhCN: X-Perl |cffeda55f目标窗|r
@@ -7,7 +7,7 @@
 ## Notes-ruRU: |@Version: 3@|Заменяет стандартный фрейм цели.
 ## Notes-deDE: |@Version: 3@|Ersetzt den Zielframe.
 ## Notes-zhTW: |@Version: 3@|提供顯示目標框架.
-## Author: Zek
+## Author: Sirus
 ## X-License: GNU GPL v3, 29 June 2007
 ## RequiredDeps: XPerl
 ## OptionalDeps: XPerl_ArcaneBar
